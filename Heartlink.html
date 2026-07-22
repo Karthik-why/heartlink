@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Heartlink — Digital Love Gifts That Make Them Cry</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config={theme:{extend:{fontFamily:{sans:['Inter','sans-serif'],serif:['Playfair Display','serif'],hand:['Dancing Script','cursive']}}}}
+  </script>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{font-family:'Inter',sans-serif;background:#0a0a0a;color:#fff;overflow-x:hidden}
+    ::-webkit-scrollbar{width:6px}
+    ::-webkit-scrollbar-track{background:#1a1a1a}
+    ::-webkit-scrollbar-thumb{background:#f43f5e;border-radius:999px}
+    
+    @keyframes heartbeat{0%,100%{transform:scale(1)}15%{transform:scale(1.15)}30%{transform:scale(1)}45%{transform:scale(1.1)}}
+    .heartbeat{animation:heartbeat 1.5s ease-in-out infinite}
+    @keyframes fadeInUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+    .fade-in-up{opacity:0;transform:translateY(40px);transition:all .8s cubic-bezier(.16,1,.3,1)}
+    .fade-in-up.visible{opacity:1;transform:translateY(0)}
+    @keyframes shimmer{0%{background-position:-200% center}100%{background-position:200% center}}
+    .shimmer-text{background:linear-gradient(90deg,#fda4af,#fff,#fda4af,#fff,#fda4af);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 4s linear infinite}
+    @keyframes gentlePulse{0%,100%{opacity:.15}50%{opacity:.25}}
+    .gentle-pulse{animation:gentlePulse 4s ease-in-out infinite}
+    @keyframes badgePulse{0%{box-shadow:0 0 0 0 rgba(244,63,94,0.7)}70%{box-shadow:0 0 0 10px rgba(244,63,94,0)}100%{box-shadow:0 0 0 0 rgba(244,63,94,0)}}
+    .badge-pulse{animation:badgePulse 2s infinite}
+    @keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+    .float-anim{animation:floatY 4s ease-in-out infinite}
+    
+    .rose-glow{box-shadow:0 0 60px rgba(244,63,94,.3),0 0 120px rgba(244,63,94,.1)}
+    .rose-glow-sm{box-shadow:0 0 30px rgba(244,63,94,.2)}
+    .glass-dark{background:rgba(255,255,255,.03);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.08)}
+    .glass-rose{background:rgba(244,63,94,.05);backdrop-filter:blur(16px);border:1px solid rgba(244,63,94,.15)}
+    .stars{background-image:radial-gradient(1px 1px at 10% 20%,rgba(255,255,255,.4),transparent),radial-gradient(1px 1px at 30% 65%,rgba(255,255,255,.3),transparent),radial-gradient(1px 1px at 55% 15%,rgba(255,255,255,.5),transparent),radial-gradient(1px 1px at 70% 80%,rgba(255,255,255,.3),transparent),radial-gradient(1px 1px at 85% 40%,rgba(255,255,255,.4),transparent)}
+    
+    /* Pricing & Review Cards */
+    .pricing-card {transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); position: relative; overflow: visible;}
+    .review-card {transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); position: relative; overflow: hidden;}
+    .pricing-card:hover {transform:translateY(-12px) scale(1.02); box-shadow: 0 20px 50px rgba(0,0,0,0.5); border-color: rgba(244,63,94,0.3);}
+    .review-card:hover {transform: translateY(-8px); border-color: rgba(244,63,94,.3); box-shadow: 0 15px 40px rgba(244,63,94,.1);}
+    .pricing-popular {box-shadow: 0 0 40px rgba(244,63,94,.2); border: 2px solid rgba(244,63,94,.4);}
+    .pricing-popular:hover {box-shadow: 0 0 60px rgba(244,63,94,.4);}
+    
+    .faq-answer{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.16,1,.3,1),padding .4s}
+    .faq-item.open .faq-answer{max-height:200px}
+    .faq-item.open .faq-icon{transform:rotate(45deg)}
+    .faq-icon{transition:transform .3s}
+    .heart-float{position:fixed;pointer-events:none;z-index:0;animation:floatUp linear forwards;opacity:0}
+    @keyframes floatUp{0%{transform:translateY(100vh) rotate(0deg) scale(0);opacity:0}10%{opacity:.4;transform:translateY(90vh) rotate(20deg) scale(1)}90%{opacity:.15}100%{transform:translateY(-10vh) rotate(360deg) scale(.5);opacity:0}}
+
+    .fi{width:100%;padding:14px 18px;background:#161616;border:1px solid #2a2a2a;border-radius:12px;color:#ffffff;font-size:15px;font-family:'Inter',sans-serif;outline:none;transition:border-color .3s,box-shadow .3s;line-height:1.5;position:relative;z-index:2;}
+    .fi:focus{border-color:#f43f5e;box-shadow:0 0 0 3px rgba(244,63,94,.15)}
+    .fi::placeholder{color:#555}
+    textarea.fi{resize:vertical;min-height:110px}
+    select.fi{-webkit-appearance:auto;appearance:auto;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23888' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+    select.fi option{background:#1a1a1a;color:#fff}
+    .fl{display:block;font-size:11px;font-weight:600;color:#888;text-transform:uppercase;letter-spacing:2px;margin-bottom:8px}
+    @keyframes flashHighlight {0% {box-shadow: 0 0 0 3px rgba(244,63,94,.15);} 50% {box-shadow: 0 0 0 5px rgba(244,63,94,.4);} 100% {box-shadow: 0 0 0 3px rgba(244,63,94,.15);}}
+    .flash-anim {animation: flashHighlight 1s ease-in-out;}
+    @keyframes popIn {0% {transform: scale(0.8); opacity: 0;} 50% {transform: scale(1.05);} 100% {transform: scale(1); opacity: 1;}}
+    .pop-anim {animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;}
+
+    /* ===== PREVIEW OVERLAYS ===== */
+    .preview-overlay {position: fixed; inset: 0; background: #0a0608; z-index: 200; display: none; overflow-y: auto; opacity: 0; transform: translateY(100%); transition: transform 0.5s cubic-bezier(.16,1,.3,1), opacity 0.3s ease;}
+    .preview-overlay.active {display: block; opacity: 1; transform: translateY(0);}
+    .preview-overlay.minimal-style {background: #050505;}
+    .preview-overlay.luxury-style {background: #0c0a08; color: #e5e7eb;}
+    .close-preview {position: fixed; top: 20px; right: 20px; z-index: 210; background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2); color: white; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.3s;}
+    .close-preview:hover {background: #f43f5e; transform: rotate(90deg);}
+    
+    /* Romantic Elements */
+    .petal {position: absolute; top: -10vh; pointer-events: none; z-index: 0; animation: fall linear forwards; opacity: 0; font-size: 20px;}
+    @keyframes fall {0% {transform: translateY(0) rotate(0deg) scale(0); opacity: 0;} 10% {opacity: 0.8; transform: translateY(10vh) rotate(20deg) scale(1);} 90% {opacity: 0.6;} 100% {transform: translateY(110vh) rotate(360deg) scale(0.5); opacity: 0;}}
+    .polaroid {background: #fff; padding: 12px 12px 40px 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.3); transition: all 0.3s ease; cursor: pointer; transform: rotate(-3deg);}
+    .polaroid:nth-child(even) {transform: rotate(3deg);}
+    .polaroid:hover {transform: rotate(0deg) scale(1.05); z-index: 10; box-shadow: 0 15px 30px rgba(244,63,94,0.4);}
+    .polaroid img {width: 100%; height: 250px; object-fit: cover; filter: sepia(10%);}
+    .polaroid p {color: #444; font-family: 'Dancing Script', cursive; font-size: 18px; margin-top: 8px; text-align: center;}
+    .envelope-wrap {cursor: pointer; transition: transform 0.3s;}
+    .envelope-wrap:hover {transform: scale(1.02);}
+    .wax-seal {width: 50px; height: 50px; background: linear-gradient(135deg, #f43f5e, #be123c); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; box-shadow: 0 4px 10px rgba(0,0,0,0.3); position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 20; transition: all 0.3s;}
+    .envelope-wrap.open .wax-seal {transform: translate(-50%, -50%) scale(2); opacity: 0;}
+    .envelope-flap {transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); transform-origin: top; transform: rotateX(0deg); z-index: 15;}
+    .envelope-wrap.open .envelope-flap {transform: rotateX(180deg); z-index: 5;}
+    .letter {transition: all 0.5s ease-in-out; opacity: 0; transform: translateY(20px) scale(0.9); max-height: 0; overflow: hidden;}
+    .envelope-wrap.open .letter {opacity: 1; transform: translateY(-20px) scale(1); max-height: 1000px;}
+    
+    /* Minimal Elements */
+    .minimal-gallery-item {overflow: hidden; cursor: pointer; position: relative;}
+    .minimal-gallery-item img {width: 100%; height: 100%; object-fit: cover; filter: grayscale(20%); transition: all 0.5s ease;}
+    .minimal-gallery-item:hover img {filter: grayscale(0%); transform: scale(1.05);}
+    .minimal-note {cursor: pointer; transition: all 0.4s ease; border-left: 1px solid rgba(255,255,255,0.2);}
+    .minimal-note:hover {border-left: 1px solid #fff; background: rgba(255,255,255,0.02);}
+    .minimal-note-text {max-height: 0; overflow: hidden; transition: max-height 0.5s ease, opacity 0.5s ease; opacity: 0;}
+    .minimal-note.open .minimal-note-text {max-height: 500px; opacity: 1; margin-top: 24px;}
+
+    /* Luxury Elements */
+    .gold-text {color: #d4af37;}
+    .gold-border {border: 1px solid rgba(212, 175, 55, 0.3);}
+    .gold-dust {position: absolute; top: -10vh; pointer-events: none; z-index: 0; animation: fall linear forwards; opacity: 0; width: 4px; height: 4px; background: #d4af37; border-radius: 50%; box-shadow: 0 0 10px #d4af37;}
+    .luxury-gallery-item {overflow: hidden; cursor: pointer; position: relative; border: 1px solid rgba(212, 175, 55, 0.1); transition: all 0.4s ease;}
+    .luxury-gallery-item img {width: 100%; height: 100%; object-fit: cover; filter: grayscale(40%) brightness(0.9); transition: all 0.5s ease;}
+    .luxury-gallery-item:hover {border-color: rgba(212, 175, 55, 0.6); box-shadow: 0 10px 30px rgba(212, 175, 55, 0.15);}
+    .luxury-gallery-item:hover img {filter: grayscale(0%) brightness(1); transform: scale(1.05);}
+    .luxury-promise {cursor: pointer; transition: all 0.4s ease;}
+    .luxury-promise:hover {background: rgba(212, 175, 55, 0.03);}
+    .luxury-promise-text {max-height: 0; overflow: hidden; transition: max-height 0.5s ease, opacity 0.5s ease; opacity: 0;}
+    .luxury-promise.open .luxury-promise-text {max-height: 500px; opacity: 1; margin-top: 24px;}
+
+    .lb-lightbox {position: fixed; inset: 0; background: rgba(0,0,0,0.95); z-index: 300; display: none; align-items: center; justify-content: center; padding: 5%; backdrop-filter: blur(10px);}
+    .lb-lightbox.active {display: flex;}
+    
+    /* Back to Top Button */
+    #back-to-top {position: fixed; bottom: 30px; left: 30px; z-index: 90; background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2); color: #f43f5e; width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.3s; opacity: 0; pointer-events: none;}
+    #back-to-top.active {opacity: 1; pointer-events: auto;}
+    #back-to-top:hover {background: #f43f5e; color: white; transform: translateY(-3px);}
+
+    /* BULLETPROOF CLICK FIX: Ensure icons never steal clicks from buttons/links */
+    a iconify-icon, button iconify-icon, .cursor-pointer iconify-icon { pointer-events: none !important; }
+  </style>
+</head>
+<body class="stars">
+  <div id="hearts-container"></div>
+  <button id="back-to-top"><iconify-icon icon="lucide:arrow-up" width="20"></iconify-icon></button>
+
+  <!-- NAV -->
+  <nav class="fixed top-0 left-0 right-0 z-50 h-16 flex items-center justify-between px-6" style="background:rgba(10,10,10,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.05)">
+    <a href="#" class="flex items-center gap-2.5">
+      <img src="https://z-cdn-media.chatglm.cn/files/16e33e60-a902-4ecb-93bd-96f14ee3ed37.png?auth_key=1883623349-9b99e9fc72664a89af0240cd0c3cefb6-0-47878c3324e86b8aac308bda9c416178" alt="Heartlink" class="h-8 w-auto">
+    </a>
+    <div class="hidden md:flex items-center gap-8">
+      <a href="#how" class="text-sm text-neutral-400 hover:text-rose-400 transition-colors">How It Works</a>
+      <a href="#showcase" class="text-sm text-neutral-400 hover:text-rose-400 transition-colors">Styles</a>
+      <a href="#pricing" class="text-sm text-neutral-400 hover:text-rose-400 transition-colors">Pricing</a>
+      <a href="#faq" class="text-sm text-neutral-400 hover:text-rose-400 transition-colors">FAQ</a>
+    </div>
+    <a href="#order" class="px-5 py-2 rounded-full bg-rose-600 hover:bg-rose-500 text-white text-sm font-medium transition-all duration-300 hover:scale-105 rose-glow-sm">Order Now</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="relative min-h-screen flex flex-col items-center justify-center text-center px-6 pt-16">
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full opacity-20 gentle-pulse pointer-events-none" style="background:radial-gradient(circle,#f43f5e,transparent 70%)"></div>
+    <div class="relative z-10 max-w-4xl mx-auto">
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-rose mb-8 fade-in-up visible float-anim">
+        <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
+        <span class="text-xs font-medium text-rose-300 tracking-widest uppercase">Digital Love Gifts</span>
+        <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
+      </div>
+      <h1 class="font-serif text-4xl md:text-6xl lg:text-7xl font-medium leading-[1.1] tracking-tight mb-6 fade-in-up visible">
+        <span class="block text-white">Gift Them a Website,</span>
+        <span class="block shimmer-text mt-2">Not Another Card</span>
+      </h1>
+      <p class="text-lg md:text-xl text-neutral-400 font-light leading-relaxed max-w-2xl mx-auto mb-10 fade-in-up visible">A beautiful, personalized website with your photos, love letter, and music — made specially for your partner. They'll cry. Guaranteed.</p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12 fade-in-up visible">
+        <a href="#order" class="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-rose-600 hover:bg-rose-500 text-white font-medium transition-all duration-300 rose-glow hover:scale-105 relative z-10">
+          <span>Start Your Order</span>
+          <iconify-icon icon="lucide:arrow-right" width="18"></iconify-icon>
+        </a>
+        <a href="#showcase" class="inline-flex items-center gap-2 px-8 py-4 rounded-full glass-dark hover:bg-white/[.06] text-neutral-300 font-medium transition-all duration-300 relative z-10">
+          <iconify-icon icon="lucide:play" width="16"></iconify-icon>
+          <span>See Styles</span>
+        </a>
+      </div>
+    </div>
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-50"><span class="text-[10px] text-neutral-500 uppercase tracking-widest">Scroll</span><div class="w-5 h-8 rounded-full border border-neutral-700 flex items-start justify-center p-1"><div class="w-1 h-2 rounded-full bg-rose-500 animate-bounce"></div></div></div>
+  </section>
+
+  <!-- SOCIAL PROOF -->
+  <section class="py-8 px-6 border-y border-white/5">
+    <div class="max-w-4xl mx-auto flex flex-wrap items-center justify-center gap-8 md:gap-16">
+      <div class="text-center"><div class="text-2xl font-semibold text-rose-400 font-serif">24hrs</div><div class="text-[10px] text-neutral-500 uppercase tracking-widest mt-1">Delivery</div></div>
+      <div class="text-center"><div class="text-2xl font-semibold text-rose-400 font-serif">3 Styles</div><div class="text-[10px] text-neutral-500 uppercase tracking-widest mt-1">To Choose From</div></div>
+      <div class="text-center"><div class="text-2xl font-semibold text-rose-400 font-serif">₹499</div><div class="text-[10px] text-neutral-500 uppercase tracking-widest mt-1">Starting Price</div></div>
+      <div class="text-center"><div class="text-2xl font-semibold text-rose-400 font-serif">100%</div><div class="text-[10px] text-neutral-500 uppercase tracking-widest mt-1">Personalized</div></div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how" class="relative py-24 md:py-32 px-6">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-16 fade-in-up"><span class="text-xs font-medium text-rose-500 tracking-widest uppercase">Simple Process</span><h2 class="font-serif text-3xl md:text-5xl font-medium tracking-tight mt-4 mb-4">How It <span class="text-rose-400">Works</span></h2></div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="text-center fade-in-up">
+          <div class="w-16 h-16 rounded-2xl bg-rose-500/10 border border-rose-500/20 flex items-center justify-center mx-auto mb-6"><span class="text-2xl font-serif text-rose-400 font-semibold">1</span></div>
+          <h3 class="font-medium text-lg mb-2">Tell Us Your Story</h3>
+          <p class="text-sm text-neutral-500 leading-relaxed">Fill the form — names, photos, message, song. Or just tell us the basics and we'll write the rest.</p>
+        </div>
+        <div class="text-center fade-in-up">
+          <div class="w-16 h-16 rounded-2xl bg-rose-500/10 border border-rose-500/20 flex items-center justify-center mx-auto mb-6"><span class="text-2xl font-serif text-rose-400 font-semibold">2</span></div>
+          <h3 class="font-medium text-lg mb-2">We Build It</h3>
+          <p class="text-sm text-neutral-500 leading-relaxed">We craft a stunning website with your photos, love letter, music, animations — all personalized.</p>
+        </div>
+        <div class="text-center fade-in-up">
+          <div class="w-16 h-16 rounded-2xl bg-rose-500/10 border border-rose-500/20 flex items-center justify-center mx-auto mb-6"><span class="text-2xl font-serif text-rose-400 font-semibold">3</span></div>
+          <h3 class="font-medium text-lg mb-2">Share & Watch Them Cry</h3>
+          <p class="text-sm text-neutral-500 leading-relaxed">Get a beautiful link. Send it to your partner. Watch the happiest tears ever. 😭❤️</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STYLES SHOWCASE -->
+  <section id="showcase" class="relative py-24 md:py-32 px-6 overflow-hidden">
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full opacity-10 pointer-events-none" style="background:radial-gradient(circle,#f43f5e,transparent 70%);filter:blur(80px)"></div>
+    <div class="max-w-5xl mx-auto relative z-10">
+      <div class="text-center mb-16 fade-in-up">
+        <span class="text-xs font-medium text-rose-500 tracking-widest uppercase">Choose Your Style</span>
+        <h2 class="font-serif text-3xl md:text-5xl font-medium tracking-tight mt-4 mb-4">3 Beautiful <span class="text-rose-400">Styles</span></h2>
+        <p class="text-neutral-500 max-w-md mx-auto">Each style is handcrafted. Click below to experience a live demo.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <!-- ROMANTIC -->
+        <div class="fade-in-up group cursor-pointer style-card rounded-3xl overflow-hidden border border-white/[.06] hover:border-rose-500/30 transition-all duration-500 relative h-96" onclick="openPreviewRomantic()">
+          <img src="https://z-cdn-media.chatglm.cn/files/a584a1ff-1936-4b64-9e38-01be4a86d0ee.jpg?auth_key=1884755896-07b30644809d49ef8132752738fb94cd-0-d4ed842744013b6a37d4b668a0f81e77" alt="Romantic Style" class="w-full h-full object-cover opacity-60 group-hover:opacity-80 transition-opacity duration-500 group-hover:scale-110" style="filter:brightness(0.7)">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent pointer-events-none"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-5 z-10">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="text-[10px] font-medium text-rose-400 tracking-widest uppercase">Style 1</span>
+              <span class="px-2 py-0.5 rounded-full bg-rose-500/20 text-[9px] text-rose-400">Live Preview</span>
+            </div>
+            <h3 class="font-serif text-2xl font-medium">Romantic</h3>
+            <p class="text-xs text-neutral-400 mt-1">Warm roses, floating hearts, love letter envelope</p>
+            <div class="mt-4 inline-flex items-center gap-2 text-rose-400 text-xs font-medium group-hover:gap-3 transition-all">
+              View Live Demo <iconify-icon icon="lucide:play" width="12"></iconify-icon>
+            </div>
+          </div>
+        </div>
+
+        <!-- MINIMAL -->
+        <div class="fade-in-up group cursor-pointer style-card rounded-3xl overflow-hidden border border-white/[.06] hover:border-white/40 transition-all duration-500 relative h-96" onclick="openPreviewMinimal()">
+          <img src="https://z-cdn-media.chatglm.cn/files/9f8abfdb-3634-4cea-adc4-3cdf81505762.jpg?auth_key=1884756968-54381da6f3fa4046ba4f81149c0eff68-0-1ff921e05730f5f283490e1362459304" alt="Minimal Style" class="w-full h-full object-cover opacity-70 group-hover:opacity-90 transition-opacity duration-500 group-hover:scale-110" style="filter:grayscale(20%) brightness(0.8)">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent pointer-events-none"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-5 z-10">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="text-[10px] font-medium text-neutral-300 tracking-widest uppercase">Style 2</span>
+              <span class="px-2 py-0.5 rounded-full bg-white/10 text-[9px] text-white">Live Preview</span>
+            </div>
+            <h3 class="font-serif text-2xl font-medium text-white">Minimal</h3>
+            <p class="text-xs text-neutral-300 mt-1">Clean, elegant, let photos and words speak</p>
+            <div class="mt-4 inline-flex items-center gap-2 text-white text-xs font-medium group-hover:gap-3 transition-all">
+              View Live Demo <iconify-icon icon="lucide:play" width="12"></iconify-icon>
+            </div>
+          </div>
+        </div>
+
+        <!-- LUXURY -->
+        <div class="fade-in-up group cursor-pointer style-card rounded-3xl overflow-hidden border border-yellow-600/20 hover:border-yellow-600/50 transition-all duration-500 relative h-96" onclick="openPreviewLuxury()">
+          <img src="https://z-cdn-media.chatglm.cn/files/387c2161-d688-45e0-996e-1400f91780ea.jpg?auth_key=1884758062-ea3288400a2b4738a3e821c5e66c807d-0-dc299458b3e71818eb18647e9879a47b" alt="Luxury Style" class="w-full h-full object-cover opacity-60 group-hover:opacity-80 transition-opacity duration-500 group-hover:scale-110" style="filter:sepia(20%) brightness(0.7)">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent pointer-events-none"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-5 z-10">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="text-[10px] font-medium tracking-widest uppercase gold-text">Style 3</span>
+              <span class="px-2 py-0.5 rounded-full text-[9px] gold-text bg-yellow-600/10 border border-yellow-600/20">Live Preview</span>
+            </div>
+            <h3 class="font-serif text-2xl font-medium text-white">Luxury</h3>
+            <p class="text-xs text-neutral-300 mt-1">Gold accents, premium, deeply heartful experience</p>
+            <div class="mt-4 inline-flex items-center gap-2 gold-text text-xs font-medium group-hover:gap-3 transition-all">
+              View Live Demo <iconify-icon icon="lucide:play" width="12"></iconify-icon>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing" class="relative py-24 md:py-32 px-6">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-16 fade-in-up"><span class="text-xs font-medium text-rose-500 tracking-widest uppercase">Pricing</span><h2 class="font-serif text-3xl md:text-5xl font-medium tracking-tight mt-4 mb-4">Choose Your <span class="text-rose-400">Package</span></h2></div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-start pt-4">
+        <div class="pricing-card glass-dark rounded-3xl p-8 fade-in-up mt-4 md:mt-6">
+          <div class="mb-6">
+            <span class="text-xs font-medium text-neutral-500 tracking-widest uppercase">Basic</span>
+            <div class="flex items-baseline gap-1 mt-2"><span class="text-4xl font-semibold font-serif">₹499</span></div>
+            <p class="text-xs text-neutral-500 mt-1">Sweet and simple surprise</p>
+          </div>
+          <div class="space-y-3 mb-8">
+            <div class="flex items-center gap-3"><iconify-icon icon="lucide:check" width="16" class="text-rose-500"></iconify-icon><span class="text-sm text-neutral-300">Up to 5 photos</span></div>
+            <div class="flex items-center gap-3"><iconify-icon icon="lucide:check" width="16" class="text-rose-500"></iconify-icon><span class="text-sm text-neutral-300">Personalized message</span></div>
+            <div class="flex items-center gap-3"><iconify-icon icon="lucide:check" width="16" class="text-rose-500"></iconify-icon><span class="text-sm text-neutral-300">Beautiful animations</span></div>
+            <div class="flex items-center gap-3"><iconify-icon icon="lucide:check" width="16" class="text-rose-500"></iconify-icon><span class="text-sm text-neutral-300">Shareable link (permanent)</span></div>
+            <div class="flex items-center gap-3"><iconify-icon icon="lucide:check" width="16" class="text-rose-500"></iconify-icon><span class="text-sm text-neutral-300">1 revision</span></div>
+            <div class="flex items-center gap-3"><iconify-icon icon="lucide:check" width="16" class="text-rose-500"></iconify-icon><span class="text-sm text-neutral-300">Any 1 style</span></div>
+          </div>
+          <button type="button" id="btn-basic" class="block w-full text-center py-3 rounded-xl border border-white/10 hover:border-rose-500/30 text-sm font-medium transition-all duration-300 hover:bg-white/[.03] relative z-10">Choose Basic</button>
+        </div>
+
+        <div class="pricing-card pricing-popular glass-rose rounded-3xl p-8 fade-in-up relative z-10">
+          <div class="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-rose-600 text-[10px] font-medium tracking-widest uppercase badge-pulse z-20">Most Popular</div>
+          <div class="mb-6 mt-2">
+            <span class="text-xs font-medium text-rose-400 tracking-widest uppercase">Plus</span>
+            <div class="flex items-baseline gap-1 mt-2"><span class="text-4xl font-semibold font-serif text-rose-400">₹999</span></div>
+            <p class="text-xs text-neutral-500 mt-1">The full romantic experience</p>
+          </div>
+          <div class="space-y-3 mb-8">
+            <div class="flex items-center gap-3"><iconify-icon icon="lucide:check" width="16" class="text-rose-500"></iconify-icon><span class="text-sm text-neutral-300">Up to 10 photos</span></div>
+            <div class="flex items-center gap-3"><iconify-icon icon="lucide:check" width="16" class="text-rose-500"></iconify-icon><span class="text-sm text-neutral-300">Custom love letter</span></div>
+            <div class="flex items-center gap-3"><iconify-icon icon="lucide:check" width="16" class="text-rose-500"></iconify-icon><span class="text-sm text-neutral-300">Love letter envelope</span></div>
+            <div class="flex items-center gap-3"><iconify-icon icon="lucide:check" width="16" class="text-rose-500"></iconify-icon><span class="text-sm text-neutral-300">Timeline of your journey</span></div>
+            <div class="flex items-center gap-3"><iconify-icon icon="lucide:check" width="16" class="text-rose-500"></iconify-icon><span class="text-sm text-neutral-300">Photo gallery with lightbox</span></div>
+            <div class="flex items-center gap-3"><iconify-icon icon="lucide:check" width="16" class="text-rose-500"></iconify-icon><span class="text-sm text-neutral-300">2 revisions</span></div>
+            <div class="flex items-center gap-3"><iconify-icon icon="lucide:check" width="16" class="text-rose-500"></iconify-icon><span class="text-sm text-neutral-300">Any 1 style</span></div>
+          </div>
+          <button type="button" id="btn-plus" class="block w-full text-center py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-sm font-medium transition-all duration-300 rose-glow-sm hover:scale-105 relative z-10">Choose Plus</button>
+        </div>
+
+        <div class="pricing-card glass-dark rounded-3xl p-8 fade-in-up mt-4 md:mt-6">
+          <div class="mb-6">
+            <span class="text-xs font-medium text-neutral-500 tracking-widest uppercase">Premium</span>
+            <div class="flex items-baseline gap-1 mt-2"><span class="text-4xl font-semibold font-serif">₹2,999</span></div>
+            <p class="text-xs text-neutral-500 mt-1">The ultimate love experience</p>
+          </div>
+          <div class="space-y-3 mb-8">
+            <div class="flex items-center gap-3"><iconify-icon icon="lucide:check" width="16" class="text-rose-500"></iconify-icon><span class="text-sm text-neutral-300">Up to 20 photos</span></div>
+            <div class="flex items-center gap-3"><iconify-icon icon="lucide:check" width="16" class="text-rose-500"></iconify-icon><span class="text-sm text-neutral-300">We write your full love story</span></div>
+            <div class="flex items-center gap-3"><iconify-icon icon="lucide:check" width="16" class="text-rose-500"></iconify-icon><span class="text-sm text-neutral-300">Everything in Plus</span></div>
+            <div class="flex items-center gap-3"><iconify-icon icon="lucide:check" width="16" class="text-rose-500"></iconify-icon><span class="text-sm text-neutral-300">"Reasons I Love You" section</span></div>
+            <div class="flex items-center gap-3"><iconify-icon icon="lucide:check" width="16" class="text-rose-500"></iconify-icon><span class="text-sm text-neutral-300">Promise/wish section</span></div>
+            <div class="flex items-center gap-3"><iconify-icon icon="lucide:check" width="16" class="text-rose-500"></iconify-icon><span class="text-sm text-neutral-300">Unlimited revisions</span></div>
+            <div class="flex items-center gap-3"><iconify-icon icon="lucide:check" width="16" class="text-rose-500"></iconify-icon><span class="text-sm text-neutral-300">Any style (even mix)</span></div>
+          </div>
+          <button type="button" id="btn-premium" class="block w-full text-center py-3 rounded-xl border border-white/10 hover:border-rose-500/30 text-sm font-medium transition-all duration-300 hover:bg-white/[.03] relative z-10">Choose Premium</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews" class="relative py-24 md:py-32 px-6 overflow-hidden">
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full opacity-10 pointer-events-none" style="background:radial-gradient(circle,#f43f5e,transparent 70%);filter:blur(80px)"></div>
+    <div class="max-w-5xl mx-auto relative z-10">
+      <div class="text-center mb-14 fade-in-up">
+        <span class="text-xs font-medium text-rose-500 tracking-widest uppercase">Reviews</span>
+        <h2 class="font-serif text-3xl md:text-5xl font-medium tracking-tight mt-4 mb-4">Loved By <span class="text-rose-400">Couples</span></h2>
+        <p class="text-neutral-500 max-w-md mx-auto">Real stories from people who made their partners cry happy tears.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+        <div class="review-card glass-dark rounded-3xl p-7 fade-in-up relative">
+          <div class="absolute top-4 right-6 text-7xl font-serif text-white/5 pointer-events-none">❝</div>
+          <div class="flex items-center gap-1 mb-4 text-rose-400 relative z-10">
+            <iconify-icon icon="lucide:star" width="16"></iconify-icon><iconify-icon icon="lucide:star" width="16"></iconify-icon><iconify-icon icon="lucide:star" width="16"></iconify-icon><iconify-icon icon="lucide:star" width="16"></iconify-icon><iconify-icon icon="lucide:star" width="16"></iconify-icon>
+          </div>
+          <p class="text-neutral-300 text-sm leading-relaxed mb-6 font-light relative z-10">"I gifted this to my girlfriend on our 2-year anniversary. She literally cried. The website was so beautiful and personal — way better than any card or gift I could've bought."</p>
+          <div class="flex items-center gap-3 relative z-10">
+            <div class="w-10 h-10 rounded-full bg-rose-500/20 flex items-center justify-center text-rose-400 font-serif font-semibold">A</div>
+            <div><div class="text-sm font-medium">Arjun Mehta</div><div class="text-xs text-neutral-500">Anniversary • Plus Package</div></div>
+          </div>
+        </div>
+        <div class="review-card glass-dark rounded-3xl p-7 fade-in-up relative">
+          <div class="absolute top-4 right-6 text-7xl font-serif text-white/5 pointer-events-none">❝</div>
+          <div class="flex items-center gap-1 mb-4 text-rose-400 relative z-10">
+            <iconify-icon icon="lucide:star" width="16"></iconify-icon><iconify-icon icon="lucide:star" width="16"></iconify-icon><iconify-icon icon="lucide:star" width="16"></iconify-icon><iconify-icon icon="lucide:star" width="16"></iconify-icon><iconify-icon icon="lucide:star" width="16"></iconify-icon>
+          </div>
+          <p class="text-neutral-300 text-sm leading-relaxed mb-6 font-light relative z-10">"Ordered the Premium package for my wife's birthday. The team wrote our love story so perfectly — she showed it to everyone. Worth every rupee. 10/10 recommend."</p>
+          <div class="flex items-center gap-3 relative z-10">
+            <div class="w-10 h-10 rounded-full bg-rose-500/20 flex items-center justify-center text-rose-400 font-serif font-semibold">R</div>
+            <div><div class="text-sm font-medium">Rahul Verma</div><div class="text-xs text-neutral-500">Birthday • Premium Package</div></div>
+          </div>
+        </div>
+        <div class="review-card glass-dark rounded-3xl p-7 fade-in-up relative">
+          <div class="absolute top-4 right-6 text-7xl font-serif text-white/5 pointer-events-none">❝</div>
+          <div class="flex items-center gap-1 mb-4 text-rose-400 relative z-10">
+            <iconify-icon icon="lucide:star" width="16"></iconify-icon><iconify-icon icon="lucide:star" width="16"></iconify-icon><iconify-icon icon="lucide:star" width="16"></iconify-icon><iconify-icon icon="lucide:star" width="16"></iconify-icon><iconify-icon icon="lucide:star" width="16"></iconify-icon>
+          </div>
+          <p class="text-neutral-300 text-sm leading-relaxed mb-6 font-light relative z-10">"Long distance is hard, but this gift made it feel like we were together. My boyfriend called me crying when he opened the link. Thank you Heartlink for making this so special."</p>
+          <div class="flex items-center gap-3 relative z-10">
+            <div class="w-10 h-10 rounded-full bg-rose-500/20 flex items-center justify-center text-rose-400 font-serif font-semibold">P</div>
+            <div><div class="text-sm font-medium">Priya Sharma</div><div class="text-xs text-neutral-500">Long Distance • Plus Package</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="relative py-24 md:py-32 px-6">
+    <div class="max-w-2xl mx-auto">
+      <div class="text-center mb-16 fade-in-up"><span class="text-xs font-medium text-rose-500 tracking-widest uppercase">Questions</span><h2 class="font-serif text-3xl md:text-5xl font-medium tracking-tight mt-4">FAQ</h2></div>
+      <div class="space-y-3">
+        <div class="faq-item glass-dark rounded-2xl overflow-hidden fade-in-up cursor-pointer"><div class="flex items-center justify-between p-5"><span class="text-sm font-medium">How long does it take?</span><span class="faq-icon text-rose-400 text-xl leading-none">+</span></div><div class="faq-answer px-5"><p class="text-sm text-neutral-400 leading-relaxed pb-5">Basic: ~24 hours. Plus: 1-2 days. Premium: 2-3 days. Need it faster? Mention in the order.</p></div></div>
+        <div class="faq-item glass-dark rounded-2xl overflow-hidden fade-in-up cursor-pointer"><div class="flex items-center justify-between p-5"><span class="text-sm font-medium">Do I need coding skills?</span><span class="faq-icon text-rose-400 text-xl leading-none">+</span></div><div class="faq-answer px-5"><p class="text-sm text-neutral-400 leading-relaxed pb-5">Not at all! Just share your photos, names, and message. We handle everything.</p></div></div>
+        <div class="faq-item glass-dark rounded-2xl overflow-hidden fade-in-up cursor-pointer"><div class="flex items-center justify-between p-5"><span class="text-sm font-medium">How do I send it to my partner?</span><span class="faq-icon text-rose-400 text-xl leading-none">+</span></div><div class="faq-answer px-5"><p class="text-sm text-neutral-400 leading-relaxed pb-5">You get a link. Send it on WhatsApp or anywhere. They open it in their browser — that's it!</p></div></div>
+        <div class="faq-item glass-dark rounded-2xl overflow-hidden fade-in-up cursor-pointer"><div class="flex items-center justify-between p-5"><span class="text-sm font-medium">Will the link expire?</span><span class="faq-icon text-rose-400 text-xl leading-none">+</span></div><div class="faq-answer px-5"><p class="text-sm text-neutral-400 leading-relaxed pb-5">No! The link stays forever. Permanent digital memory.</p></div></div>
+        <div class="faq-item glass-dark rounded-2xl overflow-hidden fade-in-up cursor-pointer"><div class="flex items-center justify-between p-5"><span class="text-sm font-medium">What if I want changes?</span><span class="faq-icon text-rose-400 text-xl leading-none">+</span></div><div class="faq-answer px-5"><p class="text-sm text-neutral-400 leading-relaxed pb-5">Basic: 1 revision. Plus: 2. Premium: unlimited until happy.</p></div></div>
+        <div class="faq-item glass-dark rounded-2xl overflow-hidden fade-in-up cursor-pointer"><div class="flex items-center justify-between p-5"><span class="text-sm font-medium">How do I pay?</span><span class="faq-icon text-rose-400 text-xl leading-none">+</span></div><div class="faq-answer px-5"><p class="text-sm text-neutral-400 leading-relaxed pb-5">After confirming your order on Instagram DM, we'll share payment details. UPI, GPay, PhonePe — all accepted.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ORDER FORM -->
+  <section id="order" class="relative py-24 md:py-32 px-6">
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full opacity-10 pointer-events-none" style="background:radial-gradient(circle,#f43f5e,transparent 70%);filter:blur(80px)"></div>
+    <div class="max-w-2xl mx-auto relative z-10">
+      <div class="text-center mb-12 fade-in-up">
+        <span class="text-xs font-medium text-rose-500 tracking-widest uppercase">Let's Create Magic</span>
+        <h2 class="font-serif text-3xl md:text-5xl font-medium tracking-tight mt-4 mb-4">Place Your <span class="text-rose-400">Order</span></h2>
+        <p class="text-neutral-500 max-w-md mx-auto">Fill in your details. Then DM us on Instagram to confirm.</p>
+      </div>
+      <form id="order-form" class="glass-rose rounded-3xl p-8 md:p-10 fade-in-up space-y-4" style="border: 1px solid rgba(244,63,94,.3);">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+          <div>
+            <label class="fl">Your Name *</label>
+            <input type="text" id="f-name" class="fi" placeholder="Your name" required>
+          </div>
+          <div>
+            <label class="fl">Partner's Name *</label>
+            <input type="text" id="f-partner" class="fi" placeholder="Their name" required>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+          <div>
+            <label class="fl">Instagram Handle *</label>
+            <input type="text" id="f-insta" class="fi" placeholder="@yourhandle" required>
+          </div>
+          <div>
+            <label class="fl">Occasion *</label>
+            <select id="f-occasion" class="fi" required>
+              <option value="" disabled selected>Select occasion</option>
+              <option>Anniversary</option><option>Birthday</option><option>Valentine's Day</option><option>Proposal</option><option>Long Distance Gift</option><option>Just Because</option><option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+          <div>
+            <label class="fl">Package *</label>
+            <select id="f-package" class="fi" required>
+              <option value="" disabled selected>Select package</option>
+              <option value="Basic">Basic — ₹499</option>
+              <option value="Plus">Plus — ₹999</option>
+              <option value="Premium">Premium — ₹2,999</option>
+            </select>
+          </div>
+          <div>
+            <label class="fl">Style *</label>
+            <select id="f-style" class="fi" required>
+              <option value="" disabled selected>Select style</option>
+              <option>Romantic</option><option>Minimal</option><option>Luxury</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="fl">When do you need it? *</label>
+          <input type="date" id="f-date" class="fi" required>
+        </div>
+        <div>
+          <label class="fl">Your Message / Love Story</label>
+          <textarea id="f-message" class="fi" placeholder="Tell us your story — how you met, special memories, nicknames... (or write 'help me write it')"></textarea>
+        </div>
+        <button type="submit" id="submit-btn" class="w-full py-4 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-medium transition-all duration-300 rose-glow-sm hover:scale-[1.02] active:scale-[.98] flex items-center justify-center gap-2 cursor-pointer relative z-10" style="font-size:16px;border:none">
+          <iconify-icon icon="lucide:instagram" width="20"></iconify-icon>
+          <span id="btn-text">Submit & DM Us on Instagram</span>
+        </button>
+        <p class="text-[11px] text-neutral-500 text-center mt-3">After submitting, DM us @myheartlink_ with "I want to order" — we'll confirm and get your photos</p>
+      </form>
+      <div id="order-success" class="glass-rose rounded-3xl p-8 md:p-10 text-center hidden" style="border: 1px solid rgba(244,63,94,.3);">
+        <div class="text-5xl mb-4">🎉</div>
+        <h3 class="font-serif text-2xl font-medium mb-3">Order Submitted!</h3>
+        <p class="text-neutral-400 text-sm leading-relaxed mb-6">Now go to Instagram and DM us @myheartlink_ saying "I want to order" — we'll confirm and start building within a few hours!</p>
+        <a href="https://www.instagram.com/myheartlink_?igsh=MXJuOWd2cWUwNGMyYw==" target="_blank" class="inline-flex items-center gap-2 px-6 py-3 rounded-full glass-dark text-sm text-rose-400 hover:bg-white/[.06] transition-colors">
+          <iconify-icon icon="lucide:instagram" width="16"></iconify-icon><span>Open Instagram DM</span><iconify-icon icon="lucide:arrow-right" width="14"></iconify-icon>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="py-12 px-6 border-t border-white/5">
+    <div class="max-w-5xl mx-auto">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <a href="#" class="flex items-center gap-2">
+          <img src="https://z-cdn-media.chatglm.cn/files/16e33e60-a902-4ecb-93bd-96f14ee3ed37.png?auth_key=1883623349-9b99e9fc72664a89af0240cd0c3cefb6-0-47878c3324e86b8aac308bda9c416178" alt="Heartlink" class="h-7 w-auto">
+        </a>
+        <a href="https://www.instagram.com/myheartlink_?igsh=MXJuOWd2cWUwNGMyYw==" target="_blank" class="flex items-center gap-2 text-sm text-neutral-500 hover:text-rose-400 transition-colors">
+          <iconify-icon icon="lucide:instagram" width="16"></iconify-icon><span>@myheartlink_</span>
+        </a>
+        <p class="text-xs text-neutral-600">Made with <span class="text-rose-500 heartbeat inline-block">♥</span> by Heartlink</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================
+       STYLE 1: ROMANTIC PREVIEW OVERLAY (VIRAT & ANUSHKA)
+       ========================================== -->
+  <div class="preview-overlay" id="preview-overlay-romantic">
+    <div class="close-preview" onclick="closePreview('romantic', false)"><iconify-icon icon="lucide:x" width="20"></iconify-icon></div>
+    <div id="preview-bg-petals" class="absolute inset-0 overflow-hidden pointer-events-none z-0"></div>
+    
+    <!-- Hero -->
+    <section class="relative min-h-screen flex flex-col items-center justify-center text-center px-6 z-10">
+      <div class="absolute inset-0 bg-cover bg-center pointer-events-none" style="background-image: url('https://z-cdn-media.chatglm.cn/files/a584a1ff-1936-4b64-9e38-01be4a86d0ee.jpg?auth_key=1884755896-07b30644809d49ef8132752738fb94cd-0-d4ed842744013b6a37d4b668a0f81e77'); filter: brightness(0.4) blur(2px);"></div>
+      <div class="absolute inset-0 bg-black/50 pointer-events-none"></div>
+      
+      <div class="relative z-10 max-w-4xl mx-auto">
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-rose mb-8 fade-in-up visible">
+          <span class="text-xs font-medium text-rose-300 tracking-widest uppercase">Est. December 11, 2017</span>
+        </div>
+        <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl font-medium leading-[1.1] tracking-tight mb-6 fade-in-up visible">
+          <span class="block text-white">Virat</span>
+          <span class="block text-rose-400 my-2 text-3xl md:text-4xl font-light italic">&</span>
+          <span class="block text-white">Anushka</span>
+        </h1>
+        <p class="text-lg md:text-xl font-light leading-relaxed max-w-2xl mx-auto mb-10 fade-in-up visible font-hand text-2xl md:text-3xl text-rose-100">"What you love, you protect. What you protect, you nurture."</p>
+        <div class="flex items-center justify-center gap-4 fade-in-up visible">
+          <div class="glass-dark rounded-2xl px-6 py-4">
+            <div class="text-2xl font-serif font-semibold text-rose-400">∞</div>
+            <div class="text-[10px] text-neutral-500 uppercase tracking-widest mt-1">Forever</div>
+          </div>
+          <div class="glass-dark rounded-2xl px-6 py-4">
+            <div class="text-2xl font-serif font-semibold text-rose-400 heartbeat inline-block">♥</div>
+            <div class="text-[10px] text-neutral-500 uppercase tracking-widest mt-1">Soulmates</div>
+          </div>
+        </div>
+      </div>
+      <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-50">
+        <span class="text-[10px] text-neutral-500 uppercase tracking-widest">Scroll Our Story</span>
+        <div class="w-5 h-8 rounded-full border border-neutral-700 flex items-start justify-center p-1"><div class="w-1 h-2 rounded-full bg-rose-500 animate-bounce"></div></div>
+      </div>
+    </section>
+
+    <!-- Timeline -->
+    <section class="relative py-24 md:py-32 px-6 z-10 bg-[#0a0608]">
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-16 fade-in-up">
+          <span class="text-xs font-medium text-rose-500 tracking-widest uppercase">Our Journey</span>
+          <h2 class="font-serif text-3xl md:text-5xl font-medium tracking-tight mt-4 mb-4">The Timeline</h2>
+        </div>
+        <div class="relative">
+          <div class="absolute left-4 md:left-1/2 top-0 bottom-0 w-0.5 bg-rose-500/20 md:-translate-x-1/2"></div>
+          <div class="relative mb-12 md:mb-20 fade-in-up">
+            <div class="absolute left-4 md:left-1/2 w-3 h-3 bg-rose-500 rounded-full mt-4 md:mt-0 md:-translate-x-1/2 ring-4 ring-rose-500/20"></div>
+            <div class="md:w-1/2 md:pr-12 pl-12 md:text-right">
+              <div class="text-rose-400 font-serif text-2xl mb-2">2013</div>
+              <h3 class="text-xl font-medium mb-2">The First Meeting</h3>
+              <p class="text-neutral-500 text-sm leading-relaxed">It started with a shampoo commercial. They were both nervous, awkward, and instantly drawn to each other. Little did they know, this random shoot would be the beginning of forever.</p>
+            </div>
+          </div>
+          <div class="relative mb-12 md:mb-20 fade-in-up">
+            <div class="absolute left-4 md:left-1/2 w-3 h-3 bg-rose-500 rounded-full mt-4 md:mt-0 md:-translate-x-1/2 ring-4 ring-rose-500/20"></div>
+            <div class="md:w-1/2 md:pr-12 pl-12 md:text-right md:ml-auto">
+              <div class="text-rose-400 font-serif text-2xl mb-2">Dec 2017</div>
+              <h3 class="text-xl font-medium mb-2">The Fairy Tale Wedding</h3>
+              <p class="text-neutral-500 text-sm leading-relaxed">A secret wedding in Tuscany, Italy. Surrounded by close family and love, they promised to be each other's forever. A moment the whole world stopped to admire.</p>
+            </div>
+          </div>
+          <div class="relative mb-12 md:mb-20 fade-in-up">
+            <div class="absolute left-4 md:left-1/2 w-3 h-3 bg-rose-500 rounded-full mt-4 md:mt-0 md:-translate-x-1/2 ring-4 ring-rose-500/20"></div>
+            <div class="md:w-1/2 md:pr-12 pl-12 md:text-right">
+              <div class="text-rose-400 font-serif text-2xl mb-2">Jan 2021</div>
+              <h3 class="text-xl font-medium mb-2">Welcome Vamika</h3>
+              <p class="text-neutral-500 text-sm leading-relaxed">Their love story grew into a family. Vamika arrived, bringing a new kind of love, tears of joy, and a completeness they never knew was missing.</p>
+            </div>
+          </div>
+          <div class="relative fade-in-up">
+            <div class="absolute left-4 md:left-1/2 w-3 h-3 bg-rose-500 rounded-full mt-4 md:mt-0 md:-translate-x-1/2 ring-4 ring-rose-500/20"></div>
+            <div class="md:w-1/2 md:pr-12 pl-12 md:text-right md:ml-auto">
+              <div class="text-rose-400 font-serif text-2xl mb-2">Feb 2024</div>
+              <h3 class="text-xl font-medium mb-2">Growing Our Family</h3>
+              <p class="text-neutral-500 text-sm leading-relaxed">With the arrival of Akaay, their home is now filled with even more chaos, laughter, and love. Four became a perfect little universe.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Polaroid Gallery -->
+    <section class="relative py-24 md:py-32 px-6 z-10 bg-[#0a0608]">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center mb-16 fade-in-up">
+          <span class="text-xs font-medium text-rose-500 tracking-widest uppercase">Memories</span>
+          <h2 class="font-serif text-3xl md:text-5xl font-medium tracking-tight mt-4 mb-4">Captured Moments</h2>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-8">
+          <div class="polaroid fade-in-up" onclick="openLightbox('https://z-cdn-media.chatglm.cn/files/dcabe6fc-d637-4474-8561-386d99607a68.jpg?auth_key=1884755896-3ebc651b1f4a4d62a91dadb1f91c2e7e-0-7a8223633493fdd7001f03ff0e3f765e')">
+            <img src="https://z-cdn-media.chatglm.cn/files/dcabe6fc-d637-4474-8561-386d99607a68.jpg?auth_key=1884755896-3ebc651b1f4a4d62a91dadb1f91c2e7e-0-7a8223633493fdd7001f03ff0e3f765e" alt="Memory 1">
+            <p>Hand in Hand</p>
+          </div>
+          <div class="polaroid fade-in-up" onclick="openLightbox('https://z-cdn-media.chatglm.cn/files/23ec7ebc-9224-44a2-b65c-ccfd95cf6913.jpg?auth_key=1884755896-7fc84a59c0e543fd8ae6708de6cdd618-0-989e1de84369ca84f8eca989338ee3f6')">
+            <img src="https://z-cdn-media.chatglm.cn/files/23ec7ebc-9224-44a2-b65c-ccfd95cf6913.jpg?auth_key=1884755896-7fc84a59c0e543fd8ae6708de6cdd618-0-989e1de84369ca84f8eca989338ee3f6" alt="Memory 2">
+            <p>My Favorite Human</p>
+          </div>
+          <div class="polaroid fade-in-up" onclick="openLightbox('https://z-cdn-media.chatglm.cn/files/386ca563-c310-421e-a40b-f7198ed0311a.jpg?auth_key=1884755896-5d950e93563a4d9690b89e00122946f7-0-db3325ed551b12b1b114abb996736aea')">
+            <img src="https://z-cdn-media.chatglm.cn/files/386ca563-c310-421e-a40b-f7198ed0311a.jpg?auth_key=1884755896-5d950e93563a4d9690b89e00122946f7-0-db3325ed551b12b1b114abb996736aea" alt="Memory 3">
+            <p>Forever Vows</p>
+          </div>
+          <div class="polaroid fade-in-up" onclick="openLightbox('https://z-cdn-media.chatglm.cn/files/f8f814b3-284e-430d-b691-d7c911626b7b.jpg?auth_key=1884755896-112cc093a29a4861b3aa1e700c1be8c3-0-ea90eda712af8cdeb6cb91810598be5a')">
+            <img src="https://z-cdn-media.chatglm.cn/files/f8f814b3-284e-430d-b691-d7c911626b7b.jpg?auth_key=1884755896-112cc093a29a4861b3aa1e700c1be8c3-0-ea90eda712af8cdeb6cb91810598be5a" alt="Memory 4">
+            <p>Partners in Crime</p>
+          </div>
+          <div class="polaroid fade-in-up" onclick="openLightbox('https://z-cdn-media.chatglm.cn/files/a584a1ff-1936-4b64-9e38-01be4a86d0ee.jpg?auth_key=1884755896-07b30644809d49ef8132752738fb94cd-0-d4ed842744013b6a37d4b668a0f81e77')">
+            <img src="https://z-cdn-media.chatglm.cn/files/a584a1ff-1936-4b64-9e38-01be4a86d0ee.jpg?auth_key=1884755896-07b30644809d49ef8132752738fb94cd-0-d4ed842744013b6a37d4b668a0f81e77" alt="Memory 5">
+            <p>Soulmates</p>
+          </div>
+          <div class="polaroid fade-in-up" onclick="openLightbox('https://z-cdn-media.chatglm.cn/files/27d951dd-5a5c-4806-93d0-37353f8731e0.jpg?auth_key=1884755896-1f74485c25e5470ca96ee27ead605583-0-40d34152ee7009f9eca258279325d00b')">
+            <img src="https://z-cdn-media.chatglm.cn/files/27d951dd-5a5c-4806-93d0-37353f8731e0.jpg?auth_key=1884755896-1f74485c25e5470ca96ee27ead605583-0-40d34152ee7009f9eca258279325d00b" alt="Memory 6">
+            <p>My Safe Space</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Love Letter Envelope -->
+    <section class="relative py-24 md:py-32 px-6 z-10 bg-[#0a0608]">
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] rounded-full opacity-10 pointer-events-none" style="background:radial-gradient(circle,#f43f5e,transparent 70%);filter:blur(80px)"></div>
+      <div class="max-w-2xl mx-auto relative z-10 text-center">
+        <div class="mb-10 fade-in-up">
+          <span class="text-xs font-medium text-rose-500 tracking-widest uppercase">A Message For You</span>
+          <h2 class="font-serif text-3xl md:text-5xl font-medium tracking-tight mt-4 mb-4">Open My Heart</h2>
+        </div>
+        <div class="envelope-wrap glass-rose rounded-3xl p-8 md:p-12 fade-in-up relative overflow-hidden" onclick="openLetter(this)" id="env-wrap">
+          <div class="envelope-flap absolute -top-8 left-1/2 -translate-x-1/2 w-0 h-0 border-l-[140px] border-r-[140px] border-t-[80px] border-l-transparent border-r-transparent border-t-[#f43f5e] z-10" style="filter: drop-shadow(0 -2px 4px rgba(0,0,0,0.2));"></div>
+          <div class="wax-seal">♥</div>
+          <div class="bg-[#0a0608] border border-rose-500/30 p-8 md:p-10 rounded-xl pt-12 relative z-5">
+            <iconify-icon icon="lucide:mail" width="48" class="text-rose-400 mb-4"></iconify-icon>
+            <p class="font-serif text-xl text-white mb-2">Tap to open</p>
+            <p class="text-neutral-500 text-xs">A special letter inside</p>
+          </div>
+          <div class="letter glass-dark rounded-xl p-8 text-left relative z-20 mt-0">
+            <p class="font-hand text-rose-100 leading-loose text-xl md:text-2xl">
+              My love,<br><br>
+              Every day with you feels like a blessing I don't deserve but am endlessly grateful for. From the nervous laughs on our first commercial shoot to the quiet, beautiful chaos of our home today—every moment has been perfect because you were in it.<br><br>
+              You are my anchor, my peace, and my greatest adventure. Thank you for choosing me, every single day.<br><br>
+              Forever yours,<br>
+              <span class="text-rose-400 font-bold">Virat</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Watermark CTA -->
+    <footer class="relative py-12 px-6 z-10 text-center border-t border-white/5 mt-20 bg-[#0a0608]">
+      <div class="max-w-md mx-auto">
+        <p class="font-hand text-rose-200 text-xl mb-4">Loved this gift? Surprise your partner with their own personalized website. 🥺</p>
+        <button onclick="closePreview('romantic', true)" class="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-rose-600 hover:bg-rose-500 text-white font-medium transition-all duration-300 hover:scale-105 rose-glow">
+          Get Yours — Heartlink
+          <iconify-icon icon="lucide:arrow-right" width="18"></iconify-icon>
+        </button>
+        <p class="text-[10px] text-neutral-700 mt-6">A Heartlink Digital Gift • Crafted with ♥</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==========================================
+       STYLE 2: MINIMAL PREVIEW OVERLAY (VIJAY & RASHMIKA)
+       ========================================== -->
+  <div class="preview-overlay minimal-style" id="preview-overlay-minimal">
+    <div class="close-preview" onclick="closePreview('minimal', false)"><iconify-icon icon="lucide:x" width="20"></iconify-icon></div>
+    
+    <!-- Hero -->
+    <section class="relative min-h-screen flex flex-col items-center justify-center text-center px-6 z-10">
+      <div class="absolute inset-0 bg-cover bg-center pointer-events-none" style="background-image: url('https://z-cdn-media.chatglm.cn/files/9f8abfdb-3634-4cea-adc4-3cdf81505762.jpg?auth_key=1884756968-54381da6f3fa4046ba4f81149c0eff68-0-1ff921e05730f5f283490e1362459304');"></div>
+      <div class="absolute inset-0 bg-black/70 pointer-events-none"></div>
+      
+      <div class="relative z-10 max-w-4xl mx-auto">
+        <p class="text-neutral-300 font-light tracking-[0.3em] text-xs uppercase mb-8 fade-in-up visible">A Love Beyond Reels</p>
+        <h1 class="font-serif text-6xl md:text-8xl lg:text-9xl font-light tracking-tighter mb-8 fade-in-up visible text-white">
+          Vijay <span class="italic font-light text-neutral-400">&</span> Rashmika
+        </h1>
+        <div class="w-12 h-px bg-white/40 mx-auto mb-8 fade-in-up visible"></div>
+        <p class="text-neutral-300 font-light leading-relaxed max-w-xl mx-auto fade-in-up visible">"In a world of chaos, you are my constant. In a world of noise, you are my favorite song."</p>
+      </div>
+      <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-50">
+        <span class="text-[10px] text-neutral-500 uppercase tracking-[0.3em]">Scroll</span>
+        <div class="w-5 h-8 rounded-full border border-neutral-700 flex items-start justify-center p-1"><div class="w-1 h-2 rounded-full bg-white animate-bounce"></div></div>
+      </div>
+    </section>
+
+    <!-- Minimal Gallery -->
+    <section class="relative py-24 md:py-32 px-6 z-10 bg-[#050505]">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-20 fade-in-up">
+          <p class="text-xs text-neutral-500 tracking-[0.3em] uppercase mb-4">Unspoken Bonds</p>
+          <h2 class="font-serif text-4xl md:text-5xl font-light text-white">Moments</h2>
+        </div>
+        
+        <!-- Mosaic Grid -->
+        <div class="grid grid-cols-2 md:grid-cols-12 gap-2 md:gap-4">
+          <div class="minimal-gallery-item col-span-2 md:col-span-8 h-80 md:h-96 fade-in-up" onclick="openLightbox('https://z-cdn-media.chatglm.cn/files/7860e4e6-52f9-4af0-ba60-3593054c3bec.jpg?auth_key=1884756968-aa2fe2709e6d4e2ba3a42b4fcd9e7e5e-0-f999468edd411bfcf6faf1eb6f853800')">
+            <img src="https://z-cdn-media.chatglm.cn/files/7860e4e6-52f9-4af0-ba60-3593054c3bec.jpg?auth_key=1884756968-aa2fe2709e6d4e2ba3a42b4fcd9e7e5e-0-f999468edd411bfcf6faf1eb6f853800" alt="Memory 1">
+          </div>
+          <div class="minimal-gallery-item col-span-2 md:col-span-4 h-80 md:h-96 fade-in-up" onclick="openLightbox('https://z-cdn-media.chatglm.cn/files/5bd3335f-be5e-4f60-b852-4ea82ae7ebc8.jpg?auth_key=1884756968-17fbb808753d47b5af851c7b41afe606-0-54726b47774d4a80b6b1fb894e3f7a90')">
+            <img src="https://z-cdn-media.chatglm.cn/files/5bd3335f-be5e-4f60-b852-4ea82ae7ebc8.jpg?auth_key=1884756968-17fbb808753d47b5af851c7b41afe606-0-54726b47774d4a80b6b1fb894e3f7a90" alt="Memory 2">
+          </div>
+          <div class="minimal-gallery-item col-span-2 md:col-span-4 h-80 md:h-96 fade-in-up" onclick="openLightbox('https://z-cdn-media.chatglm.cn/files/b4a61b22-fd3f-44a1-9bdb-db8cc8c6f6de.jpg?auth_key=1884756968-63e2d2a528ed4a569f69e99235f45c0d-0-108a69ffc8bc43c707785c0afd44fdca')">
+            <img src="https://z-cdn-media.chatglm.cn/files/b4a61b22-fd3f-44a1-9bdb-db8cc8c6f6de.jpg?auth_key=1884756968-63e2d2a528ed4a569f69e99235f45c0d-0-108a69ffc8bc43c707785c0afd44fdca" alt="Memory 3">
+          </div>
+          <div class="minimal-gallery-item col-span-2 md:col-span-8 h-80 md:h-96 fade-in-up" onclick="openLightbox('https://z-cdn-media.chatglm.cn/files/2487ebe8-1fe7-48ad-9a5e-50605647b419.jpg?auth_key=1884756968-8abb1bf480c840b0868965ed39e8311f-0-0c2fb3e57ba3e9eb0ab2e0caf839a1a5')">
+            <img src="https://z-cdn-media.chatglm.cn/files/2487ebe8-1fe7-48ad-9a5e-50605647b419.jpg?auth_key=1884756968-8abb1bf480c840b0868965ed39e8311f-0-0c2fb3e57ba3e9eb0ab2e0caf839a1a5" alt="Memory 4">
+          </div>
+          <div class="minimal-gallery-item col-span-1 md:col-span-6 h-80 md:h-96 fade-in-up" onclick="openLightbox('https://z-cdn-media.chatglm.cn/files/e1ff9a90-bbac-4050-8ad2-5643c5ff4267.jpg?auth_key=1884756968-4b49126447c24afb91c791d4ead61d72-0-ef422dcbcb07d9a5710d20c184330a8d')">
+            <img src="https://z-cdn-media.chatglm.cn/files/e1ff9a90-bbac-4050-8ad2-5643c5ff4267.jpg?auth_key=1884756968-4b49126447c24afb91c791d4ead61d72-0-ef422dcbcb07d9a5710d20c184330a8d" alt="Memory 5">
+          </div>
+          <div class="minimal-gallery-item col-span-1 md:col-span-6 h-80 md:h-96 fade-in-up" onclick="openLightbox('https://z-cdn-media.chatglm.cn/files/88d7f00b-ef97-48fd-9058-bc3ab5e1e793.jpg?auth_key=1884756968-4af26d7dd1ee451c8473a02996466a43-0-71dc6ec965ff36b8f7c5271750503b88')">
+            <img src="https://z-cdn-media.chatglm.cn/files/88d7f00b-ef97-48fd-9058-bc3ab5e1e793.jpg?auth_key=1884756968-4af26d7dd1ee451c8473a02996466a43-0-71dc6ec965ff36b8f7c5271750503b88" alt="Memory 6">
+          </div>
+          <div class="minimal-gallery-item col-span-2 md:col-span-12 h-96 md:h-[500px] fade-in-up" onclick="openLightbox('https://z-cdn-media.chatglm.cn/files/33322331-74ff-47c8-aa94-695acb7b4485.jpg?auth_key=1884756968-a3a78140440b4c7e897750622285a6d1-0-57deb1a6425b1772163325e9125fc61a')">
+            <img src="https://z-cdn-media.chatglm.cn/files/33322331-74ff-47c8-aa94-695acb7b4485.jpg?auth_key=1884756968-a3a78140440b4c7e897750622285a6d1-0-57deb1a6425b1772163325e9125fc61a" alt="Memory 7">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Minimal Note -->
+    <section class="relative py-24 md:py-32 px-6 z-10 bg-[#050505]">
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-16 fade-in-up">
+          <p class="text-xs text-neutral-500 tracking-[0.3em] uppercase mb-4">Thoughts</p>
+          <h2 class="font-serif text-4xl md:text-5xl font-light text-white">A Note</h2>
+        </div>
+        
+        <div class="minimal-note p-10 md:p-14 fade-in-up" onclick="openMinimalNote(this)">
+          <p class="text-neutral-400 font-light leading-relaxed text-lg md:text-xl italic">
+            "People see the glitz, the cameras, the lights. But my favorite part of the day is when the doors close, the world fades away, and it's just us. Existing. Breathing. Being. You make the ordinary feel extraordinary..."
+          </p>
+          <div class="mt-6 text-xs text-neutral-600 tracking-widest uppercase flex items-center gap-2">
+            Read More <iconify-icon icon="lucide:arrow-down" width="14"></iconify-icon>
+          </div>
+          <div class="minimal-note-text">
+            <p class="text-neutral-300 font-light leading-relaxed text-lg md:text-xl">
+              You've seen me at my best and my absolute worst, and you've stayed through it all. They say love is about grand gestures, but with you, I've learned it's in the quiet moments. The coffee you make just right. The way you laugh at your own jokes before finishing them. The way you look at me like I'm the only person in the room, even when it's full of people.<br><br>
+              Thank you for being my safe space. Happy anniversary, my love.
+            </p>
+            <p class="mt-8 text-right text-xl text-white font-serif">— Always Yours.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Watermark CTA -->
+    <footer class="relative py-16 px-6 z-10 text-center border-t border-white/5 bg-[#050505]">
+      <div class="max-w-md mx-auto">
+        <p class="text-neutral-400 font-light text-lg mb-6">Keep it elegant. Keep it you. <br> Gift them a Minimal website today.</p>
+        <button onclick="closePreview('minimal', true)" class="inline-flex items-center gap-2 px-8 py-4 rounded-full border border-white text-white font-medium transition-all duration-300 hover:bg-white hover:text-black">
+          Get Yours — Heartlink
+          <iconify-icon icon="lucide:arrow-right" width="18"></iconify-icon>
+        </button>
+        <p class="text-[10px] text-neutral-700 mt-6 tracking-widest uppercase">A Heartlink Digital Gift</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==========================================
+       STYLE 3: LUXURY PREVIEW OVERLAY (RANBIR & ALIA)
+       ========================================== -->
+  <div class="preview-overlay luxury-style" id="preview-overlay-luxury">
+    <div class="close-preview" onclick="closePreview('luxury', false)"><iconify-icon icon="lucide:x" width="20"></iconify-icon></div>
+    <div id="preview-bg-gold" class="absolute inset-0 overflow-hidden pointer-events-none z-0"></div>
+    
+    <!-- Hero -->
+    <section class="relative min-h-screen flex flex-col items-center justify-center text-center px-6 z-10">
+      <div class="absolute inset-0 bg-cover bg-center pointer-events-none" style="background-image: url('https://z-cdn-media.chatglm.cn/files/387c2161-d688-45e0-996e-1400f91780ea.jpg?auth_key=1884758062-ea3288400a2b4738a3e821c5e66c807d-0-dc299458b3e71818eb18647e9879a47b'); filter: brightness(0.4) sepia(10%);"></div>
+      <div class="absolute inset-0 bg-black/60 pointer-events-none"></div>
+      
+      <div class="relative z-10 max-w-4xl mx-auto">
+        <p class="text-yellow-600/80 font-light tracking-[0.4em] text-xs uppercase mb-8 fade-in-up visible">Est. April 14, 2022</p>
+        <h1 class="font-serif text-5xl md:text-8xl lg:text-9xl font-light tracking-tight mb-8 fade-in-up visible text-white">
+          Ranbir <span class="italic font-light gold-text">&</span> Alia
+        </h1>
+        <div class="w-16 h-px bg-yellow-600/50 mx-auto mb-8 fade-in-up visible"></div>
+        <p class="text-neutral-300 font-light leading-relaxed max-w-xl mx-auto fade-in-up visible italic">"And in your light, I learn how to love. In your purity, I learn how to live."</p>
+      </div>
+      <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-60">
+        <span class="text-[10px] text-yellow-600/80 uppercase tracking-[0.3em]">Our Legacy</span>
+        <div class="w-5 h-8 rounded-full border border-yellow-600/30 flex items-start justify-center p-1"><div class="w-1 h-2 rounded-full bg-yellow-600 animate-bounce"></div></div>
+      </div>
+    </section>
+
+    <!-- Timeline -->
+    <section class="relative py-24 md:py-32 px-6 z-10 bg-[#0c0a08]">
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-16 fade-in-up">
+          <p class="text-xs text-yellow-600/80 tracking-[0.3em] uppercase mb-4">The Royal Journey</p>
+          <h2 class="font-serif text-4xl md:text-5xl font-light text-white">Milestones</h2>
+        </div>
+        <div class="relative">
+          <div class="absolute left-4 md:left-1/2 top-0 bottom-0 w-0.5 bg-yellow-600/20 md:-translate-x-1/2"></div>
+          
+          <div class="relative mb-12 md:mb-20 fade-in-up">
+            <div class="absolute left-4 md:left-1/2 w-3 h-3 bg-yellow-600 rounded-full mt-4 md:mt-0 md:-translate-x-1/2 ring-4 ring-yellow-600/20"></div>
+            <div class="md:w-1/2 md:pr-12 pl-12 md:text-right">
+              <div class="gold-text font-serif text-2xl mb-2">2018</div>
+              <h3 class="text-xl font-medium mb-2 text-white">The Beginning</h3>
+              <p class="text-neutral-500 text-sm leading-relaxed">It started on the sets of Brahmastra. Two different worlds collided, and what began as a professional bond slowly blossomed into an undeniable, deep connection.</p>
+            </div>
+          </div>
+
+          <div class="relative mb-12 md:mb-20 fade-in-up">
+            <div class="absolute left-4 md:left-1/2 w-3 h-3 bg-yellow-600 rounded-full mt-4 md:mt-0 md:-translate-x-1/2 ring-4 ring-yellow-600/20"></div>
+            <div class="md:w-1/2 md:pr-12 pl-12 md:text-right md:ml-auto">
+              <div class="gold-text font-serif text-2xl mb-2">April 2022</div>
+              <h3 class="text-xl font-medium mb-2 text-white">The Balcony Wedding</h3>
+              <p class="text-neutral-500 text-sm leading-relaxed">An intimate, beautiful wedding at their home balcony. No grand venues, just pure love, close family, and a promise to spend forever together. A moment frozen in time.</p>
+            </div>
+          </div>
+
+          <div class="relative fade-in-up">
+            <div class="absolute left-4 md:left-1/2 w-3 h-3 bg-yellow-600 rounded-full mt-4 md:mt-0 md:-translate-x-1/2 ring-4 ring-yellow-600/20"></div>
+            <div class="md:w-1/2 md:pr-12 pl-12 md:text-right">
+              <div class="gold-text font-serif text-2xl mb-2">Nov 2022</div>
+              <h3 class="text-xl font-medium mb-2 text-white">The Greatest Gift: Raha</h3>
+              <p class="text-neutral-500 text-sm leading-relaxed">Their love story took on a new meaning with the arrival of Raha. The legacy grew, and their hearts became fuller than they ever imagined possible.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Luxury Gallery -->
+    <section class="relative py-24 md:py-32 px-6 z-10 bg-[#0c0a08]">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-20 fade-in-up">
+          <p class="text-xs text-yellow-600/80 tracking-[0.3em] uppercase mb-4">Frames of Forever</p>
+          <h2 class="font-serif text-4xl md:text-5xl font-light text-white">The Gallery</h2>
+        </div>
+        
+        <div class="grid grid-cols-2 md:grid-cols-12 gap-2 md:gap-4">
+          <div class="luxury-gallery-item col-span-2 md:col-span-8 h-80 md:h-96 fade-in-up" onclick="openLightbox('https://z-cdn-media.chatglm.cn/files/387c2161-d688-45e0-996e-1400f91780ea.jpg?auth_key=1884758062-ea3288400a2b4738a3e821c5e66c807d-0-dc299458b3e71818eb18647e9879a47b')">
+            <img src="https://z-cdn-media.chatglm.cn/files/387c2161-d688-45e0-996e-1400f91780ea.jpg?auth_key=1884758062-ea3288400a2b4738a3e821c5e66c807d-0-dc299458b3e71818eb18647e9879a47b" alt="Memory 1">
+          </div>
+          <div class="luxury-gallery-item col-span-2 md:col-span-4 h-80 md:h-96 fade-in-up" onclick="openLightbox('https://z-cdn-media.chatglm.cn/files/9ba22e6b-086f-4a1b-a8b0-f966bd054b40.jpg?auth_key=1884758062-96c44746175a4ab2b75fffc2720c7297-0-4b01c35fe245efa9029f45fc90eb474f')">
+            <img src="https://z-cdn-media.chatglm.cn/files/9ba22e6b-086f-4a1b-a8b0-f966bd054b40.jpg?auth_key=1884758062-96c44746175a4ab2b75fffc2720c7297-0-4b01c35fe245efa9029f45fc90eb474f" alt="Memory 2">
+          </div>
+          <div class="luxury-gallery-item col-span-1 md:col-span-4 h-80 md:h-96 fade-in-up" onclick="openLightbox('https://z-cdn-media.chatglm.cn/files/3a92c684-b57e-443f-972f-e888fa69fbf0.jpg?auth_key=1884758062-08b358b8a0f546f9816550df1fea3b44-0-57a06584b17b876f33392ca8b04c6ae1')">
+            <img src="https://z-cdn-media.chatglm.cn/files/3a92c684-b57e-443f-972f-e888fa69fbf0.jpg?auth_key=1884758062-08b358b8a0f546f9816550df1fea3b44-0-57a06584b17b876f33392ca8b04c6ae1" alt="Memory 3">
+          </div>
+          <div class="luxury-gallery-item col-span-1 md:col-span-4 h-80 md:h-96 fade-in-up" onclick="openLightbox('https://z-cdn-media.chatglm.cn/files/befce4b9-e060-4cb6-aece-a55d04e700cb.jpg?auth_key=1884758062-3d2897ebaaf442dc977ace0d5c12fd12-0-592a40b3e924dd7168ee4ac767e57ac2')">
+            <img src="https://z-cdn-media.chatglm.cn/files/befce4b9-e060-4cb6-aece-a55d04e700cb.jpg?auth_key=1884758062-3d2897ebaaf442dc977ace0d5c12fd12-0-592a40b3e924dd7168ee4ac767e57ac2" alt="Memory 4">
+          </div>
+          <div class="luxury-gallery-item col-span-2 md:col-span-4 h-80 md:h-96 fade-in-up" onclick="openLightbox('https://z-cdn-media.chatglm.cn/files/d0d5099c-4b9b-461a-9f9e-81bdf0b47634.jpg?auth_key=1884758062-230aa848c54140ba9c3e9ed7956fb146-0-f7f8bc3eea15b7ec498e7210824cfa60')">
+            <img src="https://z-cdn-media.chatglm.cn/files/d0d5099c-4b9b-461a-9f9e-81bdf0b47634.jpg?auth_key=1884758062-230aa848c54140ba9c3e9ed7956fb146-0-f7f8bc3eea15b7ec498e7210824cfa60" alt="Memory 5">
+          </div>
+          <div class="luxury-gallery-item col-span-1 md:col-span-6 h-80 md:h-96 fade-in-up" onclick="openLightbox('https://z-cdn-media.chatglm.cn/files/6c1db249-25ee-46f3-8fc8-8408e1e6ad6c.jpg?auth_key=1884758062-8c8fb9eb189e44d9a6eb77ce2973bd76-0-40d9a607f2ea9d89174c0ebb7002b749')">
+            <img src="https://z-cdn-media.chatglm.cn/files/6c1db249-25ee-46f3-8fc8-8408e1e6ad6c.jpg?auth_key=1884758062-8c8fb9eb189e44d9a6eb77ce2973bd76-0-40d9a607f2ea9d89174c0ebb7002b749" alt="Memory 6">
+          </div>
+          <div class="luxury-gallery-item col-span-1 md:col-span-6 h-80 md:h-96 fade-in-up" onclick="openLightbox('https://z-cdn-media.chatglm.cn/files/1e53292a-0980-4849-8775-2b107ef135c2.jpg?auth_key=1884758062-99b93d1707304de5aa8bb48e0ef826e8-0-bab8612629e64938cdf776fc7be30439')">
+            <img src="https://z-cdn-media.chatglm.cn/files/1e53292a-0980-4849-8775-2b107ef135c2.jpg?auth_key=1884758062-99b93d1707304de5aa8bb48e0ef826e8-0-bab8612629e64938cdf776fc7be30439" alt="Memory 7">
+          </div>
+          <div class="luxury-gallery-item col-span-2 md:col-span-12 h-96 md:h-[500px] fade-in-up" onclick="openLightbox('https://z-cdn-media.chatglm.cn/files/cda85543-8a20-4284-b921-150be3f08e02.jpg?auth_key=1884758062-7481ecb8dff14e38b1fbc14b14a7f2c9-0-4b7922677ce0d0dbda4498acf1f39d3c')">
+            <img src="https://z-cdn-media.chatglm.cn/files/cda85543-8a20-4284-b921-150be3f08e02.jpg?auth_key=1884758062-7481ecb8dff14e38b1fbc14b14a7f2c9-0-4b7922677ce0d0dbda4498acf1f39d3c" alt="Memory 8">
+          </div>
+          <div class="luxury-gallery-item col-span-2 md:col-span-12 h-80 md:h-96 fade-in-up" onclick="openLightbox('https://z-cdn-media.chatglm.cn/files/75307d67-80e1-47da-ac73-7acf7145ce23.jpg?auth_key=1884758062-3e2fa864c8864ad793eebc013de0b529-0-06dbbcbdacf7c3da9d485d2558d9e55d')">
+            <img src="https://z-cdn-media.chatglm.cn/files/75307d67-80e1-47da-ac73-7acf7145ce23.jpg?auth_key=1884758062-3e2fa864c8864ad793eebc013de0b529-0-06dbbcbdacf7c3da9d485d2558d9e55d" alt="Memory 9">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Luxury Promise -->
+    <section class="relative py-24 md:py-32 px-6 z-10 bg-[#0c0a08]">
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-16 fade-in-up">
+          <p class="text-xs text-yellow-600/80 tracking-[0.3em] uppercase mb-4">The Vow</p>
+          <h2 class="font-serif text-4xl md:text-5xl font-light text-white">Our Promise</h2>
+        </div>
+        
+        <div class="luxury-promise gold-border p-10 md:p-14 fade-in-up" onclick="openLuxuryPromise(this)">
+          <p class="text-neutral-400 font-light leading-relaxed text-lg md:text-xl italic">
+            "They say marriages are made in heaven. Ours was built on balconies, movie sets, and midnight drives. I promise to be your calm in the storm, your biggest cheerleader, and your safe place..."
+          </p>
+          <div class="mt-6 text-xs text-yellow-600/80 tracking-widest uppercase flex items-center gap-2">
+            Read Our Vow <iconify-icon icon="lucide:arrow-down" width="14"></iconify-icon>
+          </div>
+          <div class="luxury-promise-text">
+            <p class="text-neutral-300 font-light leading-relaxed text-lg md:text-xl">
+              I vow to love you not just on the days when the sun shines, but especially on the days when the clouds roll in. I vow to hold your hand through every storm, to celebrate your victories as my own, and to carry your burdens when they get too heavy.<br><br>
+              You are my greatest adventure, my most beautiful reality, and the best chapter of my life. Thank you for making us a reality. Here is to forever, and everything in between.
+            </p>
+            <p class="mt-8 text-right text-xl gold-text font-serif">— Ranbir, Forever.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Watermark CTA -->
+    <footer class="relative py-16 px-6 z-10 text-center border-t border-yellow-600/10 bg-[#0c0a08]">
+      <div class="max-w-md mx-auto">
+        <p class="text-neutral-400 font-light text-lg mb-6">Craft a legacy of love. <br> Gift them a Luxury website today.</p>
+        <button onclick="closePreview('luxury', true)" class="inline-flex items-center gap-2 px-8 py-4 rounded-full border border-yellow-600/50 text-yellow-400 font-medium transition-all duration-300 hover:bg-yellow-600 hover:text-black">
+          Get Yours — Heartlink
+          <iconify-icon icon="lucide:arrow-right" width="18"></iconify-icon>
+        </button>
+        <p class="text-[10px] text-neutral-700 mt-6 tracking-widest uppercase">A Heartlink Digital Gift • Premium</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Lightbox for Gallery -->
+  <div class="lb-lightbox" onclick="closeLightbox()">
+    <img src="" id="lightbox-img" class="max-w-full max-h-full object-contain rounded-lg shadow-2xl" alt="Expanded view">
+  </div>
+
+  <script>
+    // AIRTABLE CONFIG
+    const AIRTABLE_TOKEN = 'pattqajDTKbKfS20b.496770520c6ed3e1f1b84294b57673d5d9a04b51a2c2eb6192f6c10d597ebf41';
+    const AIRTABLE_BASE_ID = 'appvlTWO7cFHjuDcA';
+    const AIRTABLE_TABLE_NAME = 'tblwsFX4ZEIHqAY7T';
+
+    document.addEventListener("DOMContentLoaded", function() {
+      const btnBasic = document.getElementById('btn-basic');
+      const btnPlus = document.getElementById('btn-plus');
+      const btnPremium = document.getElementById('btn-premium');
+      if(btnBasic) btnBasic.addEventListener('click', function() { handlePackageSelection('Basic'); });
+      if(btnPlus) btnPlus.addEventListener('click', function() { handlePackageSelection('Plus'); });
+      if(btnPremium) btnPremium.addEventListener('click', function() { handlePackageSelection('Premium'); });
+
+      const styleCards = document.querySelectorAll('.style-card[data-style]');
+      styleCards.forEach(function(card) {
+        card.addEventListener('click', function() {
+          const style = this.getAttribute('data-style');
+          handleStyleSelection(style);
+        });
+      });
+
+      const faqItems = document.querySelectorAll('.faq-item');
+      faqItems.forEach(function(item) {
+        item.addEventListener('click', function() { this.classList.toggle('open'); });
+      });
+
+      const form = document.getElementById('order-form');
+      if(form) form.addEventListener('submit', function(e) { submitOrder(e); });
+      
+      // Back to top logic (Renamed function to avoid native browser conflicts)
+      const bttBtn = document.getElementById('back-to-top');
+      if(bttBtn) {
+        bttBtn.addEventListener('click', function() {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+      
+      window.addEventListener('scroll', function() {
+        if (window.scrollY > 400) { bttBtn.classList.add('active'); } 
+        else { bttBtn.classList.remove('active'); }
+      });
+    });
+
+    function handlePackageSelection(pkg) {
+      const el = document.getElementById('f-package');
+      if(el) { el.value = pkg; el.classList.add('flash-anim'); setTimeout(function() { el.classList.remove('flash-anim'); }, 1000); }
+      document.getElementById('order').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    function handleStyleSelection(style) {
+      const el = document.getElementById('f-style');
+      if(el) { el.value = style; el.classList.add('flash-anim'); setTimeout(function() { el.classList.remove('flash-anim'); }, 1000); }
+      document.getElementById('order').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    async function submitOrder(e) {
+      e.preventDefault();
+      const btn = document.getElementById('submit-btn');
+      const btnText = document.getElementById('btn-text');
+      btn.disabled = true; btnText.innerText = "Submitting...";
+      const orderData = {
+        fields: {
+          "Name": document.getElementById('f-name').value,
+          "Partner Name": document.getElementById('f-partner').value,
+          "Instagram Handle": document.getElementById('f-insta').value,
+          "Occasion": document.getElementById('f-occasion').value,
+          "Package": document.getElementById('f-package').value,
+          "Style": document.getElementById('f-style').value,
+          "Date Needed": document.getElementById('f-date').value,
+          "Message": document.getElementById('f-message').value,
+          "Status": "Pending"
+        }
+      };
+      try {
+        const response = await fetch(`https://api.airtable.com/v0/${AIRTABLE_BASE_ID}/${AIRTABLE_TABLE_NAME}`, {
+          method: 'POST', headers: { 'Authorization': `Bearer ${AIRTABLE_TOKEN}`, 'Content-Type': 'application/json' }, body: JSON.stringify(orderData)
+        });
+        if (response.ok) {
+          document.getElementById('order-form').classList.add('hidden');
+          const successDiv = document.getElementById('order-success');
+          successDiv.classList.remove('hidden'); successDiv.classList.add('pop-anim');
+          for(let i=0; i<30; i++) {
+            setTimeout(function() {
+              const c = document.getElementById('hearts-container');
+              const h = document.createElement('div'); h.className = 'heart-float';
+              const s = Math.random() * 30 + 15; const l = 20 + Math.random() * 60; const dur = Math.random() * 3 + 2;
+              h.style.cssText = `left:${l}%;font-size:${s}px;animation-duration:${dur}s;color:rgba(244,63,94,${Math.random() * 0.5 + 0.5})`;
+              h.textContent = ['❤️','💕','♥','💖','💗','✨'][Math.floor(Math.random() * 6)];
+              c.appendChild(h); setTimeout(function() { h.remove(); }, dur * 1000);
+            }, i * 50);
+          }
+          btn.disabled = false; btnText.innerText = "Submit & DM Us on Instagram";
+          setTimeout(function() { window.open('https://www.instagram.com/myheartlink_?igsh=MXJuOWd2cWUwNGMyYw==', '_blank'); }, 2500);
+        } else {
+          alert('Something went wrong submitting the form. Please try again or DM us directly on Instagram.');
+          btn.disabled = false; btnText.innerText = "Submit & DM Us on Instagram";
+        }
+      } catch (error) {
+        alert('Network error. Please check your connection and try again.');
+        btn.disabled = false; btnText.innerText = "Submit & DM Us on Instagram";
+      }
+    }
+
+    // Hearts background animation (Main Site)
+    function createHeart() {
+      const c = document.getElementById('hearts-container'); if(!c) return;
+      const h = document.createElement('div'); h.className = 'heart-float';
+      const s = Math.random() * 14 + 6; const l = Math.random() * 100; const dur = Math.random() * 8 + 8; const del = Math.random() * 2;
+      h.style.cssText = `left:${l}%;font-size:${s}px;animation-duration:${dur}s;animation-delay:${del}s;color:rgba(244,63,94,.3)`;
+      h.textContent = ['♥','♡','❤','💕'][Math.floor(Math.random() * 4)];
+      c.appendChild(h); setTimeout(function() { h.remove(); }, (dur + del) * 1000);
+    }
+    setInterval(createHeart, 4000);
+
+    // Scroll animations
+    const obs = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) {
+        if(e.isIntersecting) {
+          const s = e.target.parentElement.querySelectorAll('.fade-in-up');
+          let idx = 0; s.forEach(function(x, i) { if(x === e.target) idx = i; });
+          setTimeout(function() { e.target.classList.add('visible'); }, Math.min(idx * 80, 400));
+          obs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+    document.querySelectorAll('.fade-in-up').forEach(function(el) {
+      if(el.closest('section')?.classList.contains('min-h-screen')) return;
+      obs.observe(el);
+    });
+
+    // ==========================================
+    // PREVIEW LOGIC
+    // ==========================================
+    function openPreviewRomantic() {
+      document.getElementById('preview-overlay-romantic').classList.add('active');
+      document.body.style.overflow = 'hidden';
+      if(!window.petalsInterval) {
+        window.petalsInterval = setInterval(createPetal, 500);
+      }
+      const previewObs = new IntersectionObserver(function(entries) {
+        entries.forEach(function(e) {
+          if(e.isIntersecting) { e.target.classList.add('visible'); previewObs.unobserve(e.target); }
+        });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('#preview-overlay-romantic .fade-in-up').forEach(function(el) { previewObs.observe(el); });
+      document.getElementById('preview-overlay-romantic').scrollTop = 0;
+    }
+
+    function openPreviewMinimal() {
+      document.getElementById('preview-overlay-minimal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+      const previewObs = new IntersectionObserver(function(entries) {
+        entries.forEach(function(e) {
+          if(e.isIntersecting) { e.target.classList.add('visible'); previewObs.unobserve(e.target); }
+        });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('#preview-overlay-minimal .fade-in-up').forEach(function(el) { previewObs.observe(el); });
+      document.getElementById('preview-overlay-minimal').scrollTop = 0;
+    }
+
+    function openPreviewLuxury() {
+      document.getElementById('preview-overlay-luxury').classList.add('active');
+      document.body.style.overflow = 'hidden';
+      if(!window.goldInterval) {
+        window.goldInterval = setInterval(createGoldDust, 300);
+      }
+      const previewObs = new IntersectionObserver(function(entries) {
+        entries.forEach(function(e) {
+          if(e.isIntersecting) { e.target.classList.add('visible'); previewObs.unobserve(e.target); }
+        });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('#preview-overlay-luxury .fade-in-up').forEach(function(el) { previewObs.observe(el); });
+      document.getElementById('preview-overlay-luxury').scrollTop = 0;
+    }
+
+    function closePreview(type, scrollToOrder) {
+      document.getElementById('preview-overlay-' + type).classList.remove('active');
+      document.body.style.overflow = 'auto';
+      if(scrollToOrder) {
+        handleStyleSelection(type.charAt(0).toUpperCase() + type.slice(1));
+      }
+    }
+
+    function createPetal() {
+      const c = document.getElementById('preview-bg-petals');
+      if(!c || !document.getElementById('preview-overlay-romantic').classList.contains('active')) return;
+      const el = document.createElement('div');
+      el.className = 'petal';
+      const s = Math.random() * 16 + 10;
+      const l = Math.random() * 100;
+      const dur = Math.random() * 8 + 6;
+      const del = Math.random() * 2;
+      el.style.cssText = `left:${l}%;font-size:${s}px;animation-duration:${dur}s;animation-delay:${del}s;`;
+      el.textContent = ['🌸','🌹','🌺','💕'][Math.floor(Math.random() * 4)];
+      c.appendChild(el);
+      setTimeout(function() { el.remove(); }, (dur + del) * 1000);
+    }
+
+    function createGoldDust() {
+      const c = document.getElementById('preview-bg-gold');
+      if(!c || !document.getElementById('preview-overlay-luxury').classList.contains('active')) return;
+      const el = document.createElement('div');
+      el.className = 'gold-dust';
+      const s = Math.random() * 3 + 2;
+      const l = Math.random() * 100;
+      const dur = Math.random() * 5 + 5;
+      const del = Math.random() * 2;
+      el.style.cssText = `left:${l}%;width:${s}px;height:${s}px;animation-duration:${dur}s;animation-delay:${del}s;`;
+      c.appendChild(el);
+      setTimeout(function() { el.remove(); }, (dur + del) * 1000);
+    }
+
+    function openLetter(el) { el.classList.toggle('open'); }
+    function openMinimalNote(el) { el.classList.toggle('open'); }
+    function openLuxuryPromise(el) { el.classList.toggle('open'); }
+
+    function openLightbox(src) {
+      document.getElementById('lightbox-img').src = src;
+      document.querySelector('.lb-lightbox').classList.add('active');
+    }
+    function closeLightbox() {
+      document.querySelector('.lb-lightbox').classList.remove('active');
+    }
+  </script>
+</body>
+</html>
